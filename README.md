@@ -8,7 +8,7 @@
 
 ---
  
-## Features & Screenshots
+## Features & Screenshots 
 
 ### 1. Intelligence Overview
 Unified command center showing analyzed videos, total comments processed, average sentiment, generated content packs, ad strategies, published videos, and live campaign activity.
