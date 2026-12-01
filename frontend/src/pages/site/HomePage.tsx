@@ -130,7 +130,7 @@ export const HomePage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
-          className="hidden lg:inline-block absolute right-8 bottom-8 w-20 xl:w-24 select-none"
+          className="hidden lg:inline-block absolute right-8 bottom-24 w-20 xl:w-24 select-none"
         >
           <Link to="/playbooks" title="Read Campaign Playbooks">
             <img
