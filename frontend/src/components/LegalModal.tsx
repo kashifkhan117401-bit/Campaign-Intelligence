@@ -13,7 +13,7 @@ export function LegalDocumentContent({ docType }: { docType: LegalDocType }) {
             <ShieldCheck className="h-4 w-4" />
             <span>Campaign Intelligence — Privacy &amp; Security Commitment</span>
           </div>
-          <p className="mt-1.5 text-emerald-100/90">
+          <p className="mt-1.5 text-emerald-900 dark:text-emerald-100/90">
             We treat your workspace data, audience analytics, and connected YouTube credentials with strict
             encryption, isolation, and transparency. Effective Date: November 2026.
           </p>
