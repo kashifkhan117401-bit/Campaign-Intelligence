@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, KeyRound, Lock, Mail, RefreshCw, ShieldCheck, User as UserIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, Lock, Mail, RefreshCw, ShieldCheck, User as UserIcon } from "lucide-react";
 import { BrandLogo } from "../components/BrandLogo";
 import { LegalModal, type LegalDocType } from "../components/LegalModal";
 import { useAuth } from "../contexts/AuthContext";
@@ -74,7 +74,7 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
       if (mode === "login") {
         await login(email, password, { captcha_token: captchaToken, captcha_answer: captchaAnswer.trim() });
         notify("success", "Welcome back", "Signed in to Campaign Intelligence.");
-        navigate("/");
+        navigate("/dashboard");
       } else if (mode === "register") {
         await register({
           email,
@@ -86,7 +86,7 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
           accepted_terms: acceptedTerms,
         });
         notify("success", "Account created", "Let's configure your intelligence workspace.");
-        navigate("/");
+        navigate("/dashboard");
       } else if (!resetRequested) {
         const res = await authApi.requestPasswordReset(email);
         setResetRequested(true);
@@ -113,15 +113,26 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
   };
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
+    <div className="ci-workspace-bg text-slate-100 flex min-h-screen flex-col lg:flex-row">
       {/* Left Brand Showcase */}
       <div className="relative flex flex-1 flex-col justify-between overflow-hidden border-b border-slate-800/80 bg-gradient-to-br from-[#071D17] via-[#0B2A22] to-[#08151B] p-8 lg:border-b-0 lg:border-r lg:p-14">
-        <div className="flex items-center gap-3.5">
-          <BrandLogo size={46} variant="emerald" className="shadow-lg" />
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-white">Campaign Intelligence</h1>
-            <p className="text-xs font-medium text-amber-300">Every city. Every community. Every conversation, one engine.</p>
-          </div>
+        <div className="flex items-center justify-between gap-3.5">
+          <Link to="/" className="flex items-center gap-3.5 group">
+            <BrandLogo size={46} variant="emerald" className="shadow-lg" />
+            <div>
+              <h1 className="text-xl font-extrabold tracking-tight text-white group-hover:text-primaryDark transition-colors">
+                Campaign Intelligence
+              </h1>
+              <p className="text-xs font-medium text-amber-300">Every city. Every community. Every conversation, one engine.</p>
+            </div>
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 transition"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Website
+          </Link>
         </div>
 
         <div className="my-10 max-w-xl">

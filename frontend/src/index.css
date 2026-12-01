@@ -3,26 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    background-color: #070b14;
-    background-image:
-      radial-gradient(at 12% 8%, rgba(99, 102, 241, 0.12) 0px, transparent 42%),
-      radial-gradient(at 88% 12%, rgba(139, 92, 246, 0.1) 0px, transparent 40%),
-      radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
-    background-attachment: fixed;
     min-height: 100vh;
   }
 }
 
 @layer components {
+  /* Workspace surface utilities (harmonized with CodeBucks dark/light palette) */
+  .ci-workspace-bg {
+    background-color: #070b14;
+    background-image:
+      radial-gradient(at 12% 8%, rgba(182, 62, 150, 0.1) 0px, transparent 42%),
+      radial-gradient(at 88% 12%, rgba(88, 230, 217, 0.08) 0px, transparent 40%),
+      radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
   .tm-card {
     @apply rounded-2xl border border-slate-800/80 bg-[#0D1424]/90 backdrop-blur-md shadow-lg shadow-black/20;
   }
   .tm-card-hover {
-    @apply tm-card transition-all duration-200 hover:border-indigo-500/40 hover:shadow-glow;
+    @apply tm-card transition-all duration-200 hover:border-primaryDark/40 hover:shadow-glow;
   }
   .tm-input {
-    @apply w-full rounded-xl border border-slate-700/80 bg-[#080E1B] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 transition;
+    @apply w-full rounded-xl border border-slate-700/80 bg-[#080E1B] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-primaryDark focus:outline-none focus:ring-2 focus:ring-primaryDark/25 transition;
   }
   .tm-btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-900/40 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99];
@@ -33,20 +40,34 @@
   .tm-badge {
     @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
+
+  /* CodeBucks signature brutalist card helper */
+  .cb-card {
+    @apply relative rounded-2xl border border-solid border-dark bg-light dark:border-light dark:bg-dark;
+  }
 }
 
-/* Custom sleek dark scrollbar */
+/* Custom sleek scrollbar adapting to theme */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: #f5f5f5;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #1b1b1b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #a3a3a3;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
+.dark ::-webkit-scrollbar-thumb {
   background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }

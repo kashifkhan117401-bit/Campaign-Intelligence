@@ -7,27 +7,22 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ size = 36, variant = "emerald", className = "" }: BrandLogoProps) {
-  const bg = variant === "emerald" ? "#168A57" : "#0B2A22";
-  const border = variant === "emerald" ? "rgba(255,255,255,0.14)" : "rgba(22,138,87,0.45)";
+  const bgClass =
+    variant === "emerald"
+      ? "bg-white/95 border-emerald-400/40"
+      : "bg-slate-900 border-emerald-500/45";
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 ${className}`}
+    <div
+      style={{ width: size, height: size }}
+      className={`shrink-0 inline-flex items-center justify-center rounded-xl border p-1 overflow-hidden ${bgClass} ${className}`}
       aria-label="Campaign Intelligence logo"
     >
-      <rect x="1.5" y="1.5" width="97" height="97" rx="23" fill={bg} stroke={border} strokeWidth="3" />
-      <path
-        d="M 67.46 34.28 A 23.5 23.5 0 1 0 67.46 65.72"
-        stroke="#F7F6F0"
-        strokeWidth="12.5"
-        strokeLinecap="round"
+      <img
+        src="/images/hero-campaign-ai.png"
+        alt="Campaign Intelligence"
+        className="w-full h-full object-contain select-none"
       />
-      <circle cx="50" cy="50" r="7.5" fill="#E9A22E" />
-    </svg>
+    </div>
   );
 }

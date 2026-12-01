@@ -7,6 +7,7 @@ import {
   ChevronRight,
   FileBarChart2,
   Film,
+  Globe,
   History,
   LayoutDashboard,
   LogOut,
@@ -24,7 +25,7 @@ import { BrandLogo } from "../components/BrandLogo";
 import { OnboardingModal } from "../components/OnboardingModal";
 
 const NAV_ITEMS = [
-  { label: "Overview", path: "/", icon: LayoutDashboard },
+  { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
   { label: "YouTube Analyzer", path: "/analyzer", icon: Youtube },
   { label: "Audience Intelligence", path: "/audience", icon: Users },
   { label: "AI Content Studio", path: "/content-studio", icon: Sparkles },
@@ -113,7 +114,7 @@ export function DashboardLayout() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === "/"}
+              end={item.path === "/dashboard"}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
@@ -218,7 +219,15 @@ export function DashboardLayout() {
             </form>
           </div>
 
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5">
+            <NavLink
+              to="/"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs font-medium text-slate-300 hover:border-primaryDark/50 hover:text-white transition"
+              title="View Public Website"
+            >
+              <Globe className="h-3.5 w-3.5 text-primaryDark" />
+              Website
+            </NavLink>
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((o) => !o)}
