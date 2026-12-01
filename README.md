@@ -7,8 +7,37 @@
 👉 **[https://campaign-intelligence-2.vercel.app](https://campaign-intelligence-2.vercel.app)**
 
 ---
- 
-## Features & Screenshots 
+
+## Website Experience (Light & Dark Mode)
+
+### Home — Light Mode
+Editorial landing experience featuring Campaign Intelligence's custom megaphone hero artwork and circular brand mark, animated word-by-word typography, quick trust metrics, spinning launch badge, and instant light/dark theme switching.
+
+![Home Light Mode](./docs/screenshots/home-light.png)
+
+### Home — Dark Mode
+High-contrast dark mode (`#1b1b1b` canvas with `#58E6D9` cyan accents) synced across every public page.
+
+![Home Dark Mode](./docs/screenshots/home-dark.png)
+
+### About — Mission, Live Metrics, Orbital Capabilities & Timelines
+Tells the Campaign Intelligence story with animated counting KPIs (`2,000+` comments/video, `18+` PDF sections, `9+` AI modules), a concentric orbital Capabilities map, and scroll-linked Workflow & Architecture timelines.
+
+![About Campaign Intelligence](./docs/screenshots/about.png)
+
+### Modules Showcase
+Neo-brutalist offset-shadow showcase cards touring all 6 core Campaign Intelligence modules with direct launch links into the workspace.
+
+![Modules Showcase](./docs/screenshots/modules.png)
+
+### Campaign Playbooks & Guides
+Actionable Pakistan audience & YouTube ads playbooks with mouse-following preview cards and a built-in interactive Playbook Reader modal.
+
+![Campaign Playbooks](./docs/screenshots/playbooks.png)
+
+---
+
+## Workspace Features & Screenshots
 
 ### 1. Intelligence Overview
 Unified command center showing analyzed videos, total comments processed, average sentiment, generated content packs, ad strategies, published videos, and live campaign activity.
@@ -74,7 +103,7 @@ Manage profile preferences, ad benchmarks, password changes, personal data expor
 ---
 
 ### 10. Sign In, Registration & Legal Policies
-Clean onboarding experience with CAPTCHA-protected sign-in/registration and built-in Privacy & Security and Terms & Conditions pages.
+Clean onboarding experience with the updated Campaign Intelligence megaphone logo, CAPTCHA-protected sign-in/registration, and built-in Privacy & Security and Terms & Conditions pages.
 
 ![Sign In](./docs/screenshots/landing-signin.png)
 
