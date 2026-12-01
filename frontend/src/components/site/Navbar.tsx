@@ -110,35 +110,35 @@ export const Navbar: React.FC = () => {
 
         <nav className="flex items-center justify-center flex-wrap gap-4">
           <motion.a
-            href="https://www.youtube.com"
+            href="https://youtube.com/@kashifhafeez-p8m?si=87Pfz16_Kk7jDs_H"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
             className="w-6"
-            aria-label="YouTube Intelligence"
+            aria-label="YouTube Channel"
           >
             <YouTubeSocialIcon />
           </motion.a>
           <motion.a
-            href="https://github.com"
+            href="https://github.com/kashifkhan117401-bit/Campaign-Intelligence-2.0"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
             className="w-6 text-dark dark:text-light"
-            aria-label="GitHub"
+            aria-label="GitHub Repository"
           >
             <GithubIcon />
           </motion.a>
           <motion.a
-            href="https://www.linkedin.com"
+            href="https://www.linkedin.com/in/kashif-hafeez-545794330/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.9 }}
             className="w-6"
-            aria-label="LinkedIn"
+            aria-label="LinkedIn Profile"
           >
             <LinkedInIcon />
           </motion.a>
@@ -222,29 +222,29 @@ export const Navbar: React.FC = () => {
 
             <nav className="flex items-center justify-center flex-wrap gap-5 mt-8">
               <a
-                href="https://www.youtube.com"
+                href="https://youtube.com/@kashifhafeez-p8m?si=87Pfz16_Kk7jDs_H"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-6"
-                aria-label="YouTube"
+                aria-label="YouTube Channel"
               >
                 <YouTubeSocialIcon />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/kashifkhan117401-bit/Campaign-Intelligence-2.0"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-6 text-light dark:text-dark"
-                aria-label="GitHub"
+                aria-label="GitHub Repository"
               >
                 <GithubIcon />
               </a>
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/in/kashif-hafeez-545794330/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-6"
-                aria-label="LinkedIn"
+                aria-label="LinkedIn Profile"
               >
                 <LinkedInIcon />
               </a>
