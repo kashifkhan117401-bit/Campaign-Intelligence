@@ -28,7 +28,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#070B14] text-primaryDark">
+      <div className="flex min-h-screen items-center justify-center bg-light dark:bg-dark text-primary dark:text-primaryDark">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );

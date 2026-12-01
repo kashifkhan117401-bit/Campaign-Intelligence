@@ -188,23 +188,25 @@ export function LegalModal({ docType, onClose, onSwitch }: LegalModalProps) {
       onClick={onClose}
     >
       <div
-        className="tm-card flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border-slate-700/80 shadow-2xl"
+        className="ci-app-theme tm-card flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <div className="flex items-center justify-between border-b-2 border-dark/15 dark:border-light/15 px-5 py-4">
           <div className="flex items-center gap-3">
             <BrandLogo size={32} variant="emerald" />
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-extrabold text-dark dark:text-light">
                 {docType === "privacy" ? "Privacy & Security Policy" : "Terms & Conditions"}
               </h2>
-              <p className="text-[11px] text-slate-400">Campaign Intelligence Legal &amp; Security Center</p>
+              <p className="text-[11px] font-medium text-primary dark:text-primaryDark">
+                Campaign Intelligence Legal &amp; Security Center
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-dark/60 hover:bg-dark/10 hover:text-dark dark:text-light/60 dark:hover:bg-light/10 dark:hover:text-light"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -212,14 +214,14 @@ export function LegalModal({ docType, onClose, onSwitch }: LegalModalProps) {
         </div>
 
         {onSwitch && (
-          <div className="flex gap-2 border-b border-slate-800 bg-[#080E1B] px-5 py-2.5">
+          <div className="flex gap-2 border-b border-dark/15 dark:border-light/15 bg-light dark:bg-[#161616] px-5 py-2.5">
             <button
               type="button"
               onClick={() => onSwitch("privacy")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition ${
                 docType === "privacy"
-                  ? "bg-emerald-600 text-white"
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                  ? "border-dark bg-dark text-light dark:border-light dark:bg-light dark:text-dark"
+                  : "border-transparent text-dark/70 hover:bg-dark/10 hover:text-dark dark:text-light/70 dark:hover:bg-light/10 dark:hover:text-light"
               }`}
             >
               <Lock className="h-3.5 w-3.5" /> Privacy &amp; Security
@@ -227,10 +229,10 @@ export function LegalModal({ docType, onClose, onSwitch }: LegalModalProps) {
             <button
               type="button"
               onClick={() => onSwitch("terms")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition ${
                 docType === "terms"
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                  ? "border-dark bg-dark text-light dark:border-light dark:bg-light dark:text-dark"
+                  : "border-transparent text-dark/70 hover:bg-dark/10 hover:text-dark dark:text-light/70 dark:hover:bg-light/10 dark:hover:text-light"
               }`}
             >
               <FileCheck2 className="h-3.5 w-3.5" /> Terms &amp; Conditions

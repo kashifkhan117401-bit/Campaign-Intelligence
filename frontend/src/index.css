@@ -12,39 +12,171 @@
 }
 
 @layer components {
-  /* Workspace surface utilities (harmonized with CodeBucks dark/light palette) */
+  /* Unified Website + App Theme Surfaces (Light #f5f5f5 / Dark #1b1b1b) */
   .ci-workspace-bg {
-    background-color: #070b14;
-    background-image:
-      radial-gradient(at 12% 8%, rgba(182, 62, 150, 0.1) 0px, transparent 42%),
-      radial-gradient(at 88% 12%, rgba(88, 230, 217, 0.08) 0px, transparent 40%),
-      radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
-    background-attachment: fixed;
+    @apply bg-light text-dark dark:bg-dark dark:text-light transition-colors duration-200;
   }
 
+  /* Neo-brutalist editorial cards matching the website template */
   .tm-card {
-    @apply rounded-2xl border border-slate-800/80 bg-[#0D1424]/90 backdrop-blur-md shadow-lg shadow-black/20;
+    @apply rounded-2xl border-2 border-solid border-dark/85 bg-white text-dark shadow-[4px_4px_0px_0px_#1b1b1b] dark:border-light/25 dark:bg-[#232323] dark:text-light dark:shadow-[4px_4px_0px_0px_rgba(245,245,245,0.16)] transition-colors duration-200;
   }
+
   .tm-card-hover {
-    @apply tm-card transition-all duration-200 hover:border-primaryDark/40 hover:shadow-glow;
+    @apply tm-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[6px_6px_0px_0px_#B63E96] dark:hover:border-primaryDark dark:hover:shadow-[6px_6px_0px_0px_#58E6D9];
   }
+
   .tm-input {
-    @apply w-full rounded-xl border border-slate-700/80 bg-[#080E1B] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-primaryDark focus:outline-none focus:ring-2 focus:ring-primaryDark/25 transition;
+    @apply w-full rounded-xl border-2 border-dark/25 bg-light px-3.5 py-2.5 text-sm text-dark placeholder-dark/45 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-light/25 dark:bg-[#141414] dark:text-light dark:placeholder-light/40 dark:focus:border-primaryDark dark:focus:ring-primaryDark/25 transition;
   }
+
   .tm-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-900/40 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-solid border-dark bg-dark px-4 py-2.5 text-sm font-bold text-light shadow-sm hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.99];
   }
+
   .tm-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-700/80 hover:border-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-solid border-dark/25 bg-white px-4 py-2.5 text-sm font-semibold text-dark hover:border-dark hover:bg-dark hover:text-light dark:border-light/25 dark:bg-[#262626] dark:text-light dark:hover:border-light dark:hover:bg-light dark:hover:text-dark disabled:opacity-50 disabled:cursor-not-allowed transition-all;
   }
+
   .tm-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
   }
 
   /* CodeBucks signature brutalist card helper */
   .cb-card {
     @apply relative rounded-2xl border border-solid border-dark bg-light dark:border-light dark:bg-dark;
   }
+}
+
+/* ============================================================================
+   Workspace Theme Harmonizer (.ci-app-theme)
+   Ensures all 9 workspace module pages & modals inherit crisp Light (#f5f5f5)
+   and Dark (#1b1b1b) website palettes seamlessly without low-contrast text.
+   ============================================================================ */
+
+/* Dark Mode: map legacy navy surfaces to true #1b1b1b website charcoal */
+.dark .ci-app-theme .bg-\[\#070B14\],
+.dark .ci-app-theme .bg-\[\#080E1B\],
+.dark .ci-app-theme .bg-\[\#0A1020\],
+.dark .ci-app-theme .bg-\[\#0C1324\] {
+  background-color: #161616;
+}
+.dark .ci-app-theme .bg-\[\#0D1424\],
+.dark .ci-app-theme .bg-\[\#0D1424\]\/90,
+.dark .ci-app-theme .bg-slate-900\/80,
+.dark .ci-app-theme .bg-slate-900\/70,
+.dark .ci-app-theme .bg-slate-900\/60,
+.dark .ci-app-theme .bg-slate-900 {
+  background-color: #232323;
+}
+.dark .ci-app-theme .bg-slate-800\/80,
+.dark .ci-app-theme .bg-slate-800\/70,
+.dark .ci-app-theme .bg-slate-800\/60,
+.dark .ci-app-theme .bg-slate-800 {
+  background-color: #2c2c2c;
+}
+.dark .ci-app-theme .border-slate-800,
+.dark .ci-app-theme .border-slate-800\/80,
+.dark .ci-app-theme .border-slate-800\/70,
+.dark .ci-app-theme .border-slate-700,
+.dark .ci-app-theme .border-slate-700\/80,
+.dark .ci-app-theme .border-slate-700\/70 {
+  border-color: rgba(245, 245, 245, 0.16);
+}
+.dark .ci-app-theme .text-indigo-400,
+.dark .ci-app-theme .text-indigo-300 {
+  color: #58e6d9;
+}
+
+/* Light Mode: map legacy dark-only workspace text & surface utilities to #f5f5f5 / #1b1b1b */
+html:not(.dark) .ci-app-theme .text-white:not(.tm-btn-primary):not([class*="bg-indigo-600"]):not([class*="bg-emerald-600"]):not([class*="bg-rose-600"]):not([class*="bg-violet-600"]):not([class*="bg-primary"]):not([class*="bg-dark"]):not([class*="from-indigo-"]) {
+  color: #1b1b1b;
+}
+html:not(.dark) .ci-app-theme .text-slate-100,
+html:not(.dark) .ci-app-theme .text-slate-200 {
+  color: #1b1b1b;
+}
+html:not(.dark) .ci-app-theme .text-slate-300 {
+  color: #374151;
+}
+html:not(.dark) .ci-app-theme .text-slate-400,
+html:not(.dark) .ci-app-theme .text-slate-500 {
+  color: #52525b;
+}
+html:not(.dark) .ci-app-theme .text-indigo-100,
+html:not(.dark) .ci-app-theme .text-indigo-200,
+html:not(.dark) .ci-app-theme .text-indigo-300,
+html:not(.dark) .ci-app-theme .text-indigo-400,
+html:not(.dark) .ci-app-theme .text-violet-100,
+html:not(.dark) .ci-app-theme .text-violet-200,
+html:not(.dark) .ci-app-theme .text-violet-300,
+html:not(.dark) .ci-app-theme .text-violet-400 {
+  color: #b63e96;
+}
+html:not(.dark) .ci-app-theme .text-emerald-100,
+html:not(.dark) .ci-app-theme .text-emerald-200,
+html:not(.dark) .ci-app-theme .text-emerald-200\/90,
+html:not(.dark) .ci-app-theme .text-emerald-300,
+html:not(.dark) .ci-app-theme .text-emerald-400 {
+  color: #065f46;
+}
+html:not(.dark) .ci-app-theme .text-cyan-100,
+html:not(.dark) .ci-app-theme .text-cyan-200,
+html:not(.dark) .ci-app-theme .text-cyan-300,
+html:not(.dark) .ci-app-theme .text-cyan-400 {
+  color: #0e7490;
+}
+html:not(.dark) .ci-app-theme .text-amber-100,
+html:not(.dark) .ci-app-theme .text-amber-200,
+html:not(.dark) .ci-app-theme .text-amber-200\/90,
+html:not(.dark) .ci-app-theme .text-amber-300,
+html:not(.dark) .ci-app-theme .text-amber-400 {
+  color: #92400e;
+}
+html:not(.dark) .ci-app-theme .text-rose-100,
+html:not(.dark) .ci-app-theme .text-rose-200,
+html:not(.dark) .ci-app-theme .text-rose-300,
+html:not(.dark) .ci-app-theme .text-rose-400 {
+  color: #be123c;
+}
+html:not(.dark) .ci-app-theme .bg-\[\#070B14\],
+html:not(.dark) .ci-app-theme .bg-\[\#080E1B\],
+html:not(.dark) .ci-app-theme .bg-\[\#0A1020\],
+html:not(.dark) .ci-app-theme .bg-\[\#0C1324\] {
+  background-color: #f5f5f5;
+}
+html:not(.dark) .ci-app-theme .bg-\[\#0D1424\],
+html:not(.dark) .ci-app-theme .bg-\[\#0D1424\]\/90,
+html:not(.dark) .ci-app-theme .bg-slate-900,
+html:not(.dark) .ci-app-theme .bg-slate-900\/80,
+html:not(.dark) .ci-app-theme .bg-slate-900\/70,
+html:not(.dark) .ci-app-theme .bg-slate-900\/60,
+html:not(.dark) .ci-app-theme .bg-slate-900\/50,
+html:not(.dark) .ci-app-theme .bg-slate-950\/60,
+html:not(.dark) .ci-app-theme .bg-slate-950\/50 {
+  background-color: #ffffff;
+}
+html:not(.dark) .ci-app-theme .bg-slate-800,
+html:not(.dark) .ci-app-theme .bg-slate-800\/80,
+html:not(.dark) .ci-app-theme .bg-slate-800\/70,
+html:not(.dark) .ci-app-theme .bg-slate-800\/60,
+html:not(.dark) .ci-app-theme .bg-slate-800\/50 {
+  background-color: #ececec;
+}
+html:not(.dark) .ci-app-theme .border-slate-800,
+html:not(.dark) .ci-app-theme .border-slate-800\/80,
+html:not(.dark) .ci-app-theme .border-slate-800\/70,
+html:not(.dark) .ci-app-theme .border-slate-700,
+html:not(.dark) .ci-app-theme .border-slate-700\/80,
+html:not(.dark) .ci-app-theme .border-slate-700\/70 {
+  border-color: rgba(27, 27, 27, 0.2);
+}
+html:not(.dark) .ci-app-theme .hover\:text-white:hover {
+  color: #1b1b1b;
+}
+html:not(.dark) .ci-app-theme .hover\:bg-slate-800:hover,
+html:not(.dark) .ci-app-theme .hover\:bg-slate-800\/60:hover {
+  background-color: #e5e5e5;
 }
 
 /* Custom sleek scrollbar adapting to theme */
@@ -63,11 +195,11 @@
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #3f3f46;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #737373;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #52525b;
 }

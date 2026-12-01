@@ -463,11 +463,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
             whileTap={{ scale: 0.96 }}
             onClick={handleOpenTour}
             aria-label="Open Campaign Guide Tour"
-            className={`fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full pl-2 pr-4 py-2 text-xs sm:text-sm font-bold shadow-xl transition-colors ${
-              isSite
-                ? "border-2 border-dark bg-dark text-light hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light"
-                : "border border-primaryDark/40 bg-[#0D1424] text-white hover:border-primaryDark hover:shadow-glow"
-            }`}
+            className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full pl-2 pr-4 py-2 text-xs sm:text-sm font-bold shadow-xl transition-colors border-2 border-dark bg-dark text-light hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light"
           >
             <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white p-1 border border-dark/20 shadow-sm shrink-0">
               <img
@@ -493,18 +489,10 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={`fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-[410px] rounded-2xl overflow-hidden shadow-2xl ${
-              isSite
-                ? "border-2 border-dark dark:border-light bg-light dark:bg-dark text-dark dark:text-light"
-                : "border border-primaryDark/40 bg-[#0D1424]/95 backdrop-blur-xl text-slate-100"
-            }`}
+            className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-[410px] rounded-2xl overflow-hidden shadow-2xl border-2 border-dark dark:border-light bg-light dark:bg-dark text-dark dark:text-light"
           >
             {/* Top Progress Strip */}
-            <div
-              className={`h-1.5 w-full ${
-                isSite ? "bg-dark/10 dark:bg-light/15" : "bg-slate-800"
-              }`}
-            >
+            <div className="h-1.5 w-full bg-dark/10 dark:bg-light/15">
               <motion.div
                 className="h-full bg-primary dark:bg-primaryDark"
                 initial={false}
@@ -514,11 +502,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
             </div>
 
             {/* Guide Header */}
-            <div
-              className={`flex items-center justify-between px-4 py-3 border-b ${
-                isSite ? "border-dark/15 dark:border-light/15" : "border-slate-800/80"
-              }`}
-            >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-dark/15 dark:border-light/15">
               <div className="flex items-center gap-2.5">
                 <motion.div
                   animate={{ y: [0, -2, 0] }}
@@ -538,11 +522,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                     </span>
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
-                  <p
-                    className={`text-[11px] font-semibold ${
-                      isSite ? "text-dark/65 dark:text-light/65" : "text-slate-400"
-                    }`}
-                  >
+                  <p className="text-[11px] font-semibold text-dark/65 dark:text-light/65">
                     Step {stepIndex + 1} of {steps.length} &bull; {currentStep.badge}
                   </p>
                 </div>
@@ -552,11 +532,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                 type="button"
                 onClick={handleSkip}
                 aria-label="Close Campaign Guide"
-                className={`rounded-lg p-1.5 transition-colors ${
-                  isSite
-                    ? "text-dark/60 hover:bg-dark/10 hover:text-dark dark:text-light/60 dark:hover:bg-light/10 dark:hover:text-light"
-                    : "text-slate-400 hover:bg-slate-800 hover:text-white"
-                }`}
+                className="rounded-lg p-1.5 transition-colors text-dark/60 hover:bg-dark/10 hover:text-dark dark:text-light/60 dark:hover:bg-light/10 dark:hover:text-light"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -573,13 +549,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                   transition={{ duration: 0.2 }}
                 >
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <div
-                      className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 ${
-                        isSite
-                          ? "bg-primary/15 text-primary dark:bg-primaryDark/15 dark:text-primaryDark"
-                          : "bg-primaryDark/15 text-primaryDark"
-                      }`}
-                    >
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg shrink-0 bg-primary/15 text-primary dark:bg-primaryDark/15 dark:text-primaryDark">
                       <Icon className="h-4 w-4" />
                     </div>
                     <h3 className="text-base sm:text-lg font-bold leading-snug">
@@ -587,11 +557,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                     </h3>
                   </div>
 
-                  <p
-                    className={`text-xs sm:text-sm leading-relaxed ${
-                      isSite ? "text-dark/80 dark:text-light/80" : "text-slate-300"
-                    }`}
-                  >
+                  <p className="text-xs sm:text-sm leading-relaxed text-dark/80 dark:text-light/80">
                     {currentStep.description}
                   </p>
 
@@ -600,17 +566,9 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                     {currentStep.highlights.map((tip) => (
                       <li
                         key={tip}
-                        className={`flex items-start gap-2 text-xs leading-snug ${
-                          isSite ? "text-dark/85 dark:text-light/85" : "text-slate-200"
-                        }`}
+                        className="flex items-start gap-2 text-xs leading-snug text-dark/85 dark:text-light/85"
                       >
-                        <CheckCircle2
-                          className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
-                            isSite
-                              ? "text-primary dark:text-primaryDark"
-                              : "text-primaryDark"
-                          }`}
-                        />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary dark:text-primaryDark" />
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -624,11 +582,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                         markDone();
                         navigate(actionTarget);
                       }}
-                      className={`mt-4 inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 transition-colors ${
-                        isSite
-                          ? "text-primary dark:text-primaryDark hover:opacity-80"
-                          : "text-primaryDark hover:text-white"
-                      }`}
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold underline underline-offset-4 transition-colors text-primary dark:text-primaryDark hover:opacity-80"
                     >
                       {currentStep.actionLabel}
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -648,9 +602,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                     className={`h-1.5 rounded-full transition-all ${
                       idx === stepIndex
                         ? "w-5 bg-primary dark:bg-primaryDark"
-                        : isSite
-                        ? "w-1.5 bg-dark/25 dark:bg-light/25 hover:bg-dark/50 dark:hover:bg-light/50"
-                        : "w-1.5 bg-slate-700 hover:bg-slate-500"
+                        : "w-1.5 bg-dark/25 dark:bg-light/25 hover:bg-dark/50 dark:hover:bg-light/50"
                     }`}
                   />
                 ))}
@@ -658,21 +610,11 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
             </div>
 
             {/* Footer Actions: Skip | Back | Next */}
-            <div
-              className={`flex items-center justify-between gap-2 px-4 py-3 border-t ${
-                isSite
-                  ? "border-dark/15 dark:border-light/15 bg-dark/[0.03] dark:bg-light/[0.04]"
-                  : "border-slate-800/80 bg-[#080E1B]/80"
-              }`}
-            >
+            <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-dark/15 dark:border-light/15 bg-dark/[0.03] dark:bg-light/[0.04]">
               <button
                 type="button"
                 onClick={handleSkip}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  isSite
-                    ? "text-dark/70 hover:text-dark hover:bg-dark/10 dark:text-light/70 dark:hover:text-light dark:hover:bg-light/10"
-                    : "text-slate-400 hover:text-white hover:bg-slate-800"
-                }`}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors text-dark/70 hover:text-dark hover:bg-dark/10 dark:text-light/70 dark:hover:text-light dark:hover:bg-light/10"
               >
                 Skip
               </button>
@@ -682,11 +624,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                   <button
                     type="button"
                     onClick={handlePrev}
-                    className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold border transition-colors ${
-                      isSite
-                        ? "border-dark/30 dark:border-light/30 text-dark dark:text-light hover:bg-dark/10 dark:hover:bg-light/10"
-                        : "border-slate-700 text-slate-200 hover:bg-slate-800"
-                    }`}
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold border border-dark/30 dark:border-light/30 text-dark dark:text-light hover:bg-dark/10 dark:hover:bg-light/10 transition-colors"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Back
@@ -698,11 +636,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                     type="button"
                     onClick={() => goToStep(0)}
                     title="Restart tour"
-                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold border transition-colors ${
-                      isSite
-                        ? "border-dark/30 dark:border-light/30 text-dark dark:text-light hover:bg-dark/10 dark:hover:bg-light/10"
-                        : "border-slate-700 text-slate-300 hover:bg-slate-800"
-                    }`}
+                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold border border-dark/30 dark:border-light/30 text-dark dark:text-light hover:bg-dark/10 dark:hover:bg-light/10 transition-colors"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -711,11 +645,7 @@ export const InstructionBotTour: React.FC<InstructionBotTourProps> = ({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-bold border-2 transition-colors ${
-                    isSite
-                      ? "border-dark bg-dark text-light hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light"
-                      : "border-primaryDark bg-primaryDark text-dark hover:bg-transparent hover:text-primaryDark"
-                  }`}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-bold border-2 border-dark bg-dark text-light hover:bg-light hover:text-dark dark:border-light dark:bg-light dark:text-dark dark:hover:bg-dark dark:hover:text-light transition-colors"
                 >
                   {isLast ? "Finish" : "Next"}
                   {isLast ? (

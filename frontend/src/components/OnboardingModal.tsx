@@ -47,19 +47,23 @@ export function OnboardingModal() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="tm-card w-full max-w-lg border-indigo-500/30 p-6 sm:p-8"
+        className="tm-card w-full max-w-lg border-dark dark:border-light p-6 sm:p-8"
       >
         <div className="mb-5 flex items-center gap-3">
           <BrandLogo size={44} variant="emerald" className="shadow-md" />
           <div>
-            <h2 className="text-xl font-bold text-white">Welcome to Campaign Intelligence</h2>
-            <p className="text-xs text-slate-400">Know Pakistan&apos;s audience before you spend a rupee</p>
+            <h2 className="text-xl font-extrabold text-dark dark:text-light">Welcome to Campaign Intelligence</h2>
+            <p className="text-xs font-medium text-primary dark:text-primaryDark">
+              Know Pakistan&apos;s audience before you spend a rupee
+            </p>
           </div>
         </div>
 
         <form onSubmit={handleComplete} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Your Channel Niche / Industry</label>
+            <label className="mb-1.5 block text-xs font-bold text-dark/80 dark:text-light/80">
+              Your Channel Niche / Industry
+            </label>
             <input
               type="text"
               className="tm-input"
@@ -70,7 +74,9 @@ export function OnboardingModal() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">Channel or Agency Name (Optional)</label>
+            <label className="mb-1.5 block text-xs font-bold text-dark/80 dark:text-light/80">
+              Channel or Agency Name (Optional)
+            </label>
             <input
               type="text"
               className="tm-input"
@@ -81,23 +87,25 @@ export function OnboardingModal() {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-medium text-slate-300">Primary Objective</label>
+            <label className="mb-2 block text-xs font-bold text-dark/80 dark:text-light/80">
+              Primary Objective
+            </label>
             <div className="space-y-2">
               {GOALS.map((g) => (
                 <button
                   type="button"
                   key={g}
                   onClick={() => setGoal(g)}
-                  className={`flex w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-medium transition ${
                     goal === g
-                      ? "border-indigo-500 bg-indigo-500/15 text-white"
-                      : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
+                      ? "border-primary bg-primary/10 text-dark dark:border-primaryDark dark:bg-primaryDark/15 dark:text-light"
+                      : "border-dark/15 bg-light text-dark/75 hover:border-dark/40 dark:border-light/15 dark:bg-[#1a1a1a] dark:text-light/75 dark:hover:border-light/40"
                   }`}
                 >
                   {goal === g ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-indigo-400" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-primary dark:text-primaryDark" />
                   ) : (
-                    <Target className="h-4 w-4 shrink-0 text-slate-500" />
+                    <Target className="h-4 w-4 shrink-0 text-dark/40 dark:text-light/40" />
                   )}
                   <span>{g}</span>
                 </button>
@@ -106,8 +114,8 @@ export function OnboardingModal() {
           </div>
 
           <div className="flex items-center justify-between pt-3">
-            <div className="flex items-center gap-1.5 text-xs text-slate-400">
-              <Youtube className="h-4 w-4 text-rose-400" />
+            <div className="flex items-center gap-1.5 text-xs text-dark/65 dark:text-light/65">
+              <Youtube className="h-4 w-4 text-rose-500" />
               <span>You can update this anytime in Settings</span>
             </div>
             <button type="submit" disabled={saving} className="tm-btn-primary">

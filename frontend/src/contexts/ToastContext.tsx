@@ -36,7 +36,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ notify }}>
       {children}
-      <div className="fixed bottom-5 right-5 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0">
+      <div className="fixed bottom-20 right-5 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div
@@ -44,28 +44,28 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0, y: 18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-xl backdrop-blur-md ${
+              className={`flex items-start gap-3 rounded-xl border-2 p-3.5 shadow-xl ${
                 t.type === "success"
-                  ? "border-emerald-500/40 bg-slate-900/95 text-emerald-100"
+                  ? "border-emerald-600/60 bg-light text-dark dark:border-primaryDark/60 dark:bg-[#222222] dark:text-light"
                   : t.type === "error"
-                    ? "border-rose-500/40 bg-slate-900/95 text-rose-100"
-                    : "border-indigo-500/40 bg-slate-900/95 text-indigo-100"
+                    ? "border-rose-600/60 bg-light text-dark dark:border-rose-500/60 dark:bg-[#222222] dark:text-light"
+                    : "border-primary/60 bg-light text-dark dark:border-primaryDark/60 dark:bg-[#222222] dark:text-light"
               }`}
             >
               {t.type === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-primaryDark" />
               ) : t.type === "error" ? (
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
               ) : (
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" />
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary dark:text-primaryDark" />
               )}
               <div className="flex-1 text-sm">
-                <p className="font-semibold text-white">{t.title}</p>
-                {t.message && <p className="mt-0.5 text-xs text-slate-300">{t.message}</p>}
+                <p className="font-bold text-dark dark:text-light">{t.title}</p>
+                {t.message && <p className="mt-0.5 text-xs text-dark/75 dark:text-light/75">{t.message}</p>}
               </div>
               <button
                 onClick={() => dismiss(t.id)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-1 text-dark/60 hover:bg-dark/10 hover:text-dark dark:text-light/60 dark:hover:bg-light/10 dark:hover:text-light"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />
