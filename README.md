@@ -113,6 +113,12 @@ Clean onboarding experience with the updated Campaign Intelligence megaphone log
 
 ![Terms & Conditions](./docs/screenshots/terms.png)
 
+
+
+
+# author
+     ###Kashif hafeez
+
 ---
 
 © 2026 Kashif Hafeez. All rights reserved.
