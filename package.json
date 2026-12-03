@@ -2,7 +2,7 @@
   "name": "campaign-intelligence",
   "private": true,
   "scripts": {
-    "build": "npm --prefix frontend run build",
+    "build": "npm --prefix frontend run build",  
     "dev": "npm --prefix frontend run dev"
   },
   "dependencies": {
