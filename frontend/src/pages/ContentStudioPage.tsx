@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { analysisApi, contentApi } from "../services/api";
 import type { GeneratedContent, VideoAnalysis } from "../types";
-import { CopyButton, DemoDataBanner, DisclaimerNote, EmptyState } from "../components/UI";
+import { CopyButton, DisclaimerNote, EmptyState } from "../components/UI";
 import { useToast } from "../contexts/ToastContext";
 import { formatDate, getApiErrorMessage } from "../utils/format";
 
@@ -322,8 +322,6 @@ export function ContentStudioPage() {
             />
           ) : (
             <div className="space-y-4">
-              <DemoDataBanner visible={active.is_demo_data} />
-
               <div className="tm-card p-5 space-y-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <input
