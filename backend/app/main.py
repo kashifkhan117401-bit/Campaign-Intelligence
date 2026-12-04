@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-import app.models  # noqa: F401 - register all SQLAlchemy models
+import app.models  
 from app.api import ads, analyze, auth, content, dashboard, neon, reports, videos, youtube
 from app.core.config import get_settings
 from app.core.database import Base, engine
