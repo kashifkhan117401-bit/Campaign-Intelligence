@@ -73,7 +73,6 @@ else
   echo "${ENV_FILE} already exists — leaving untouched."
 fi
 
-# 3. Create storage dirs & run Alembic migrations
 mkdir -p "${PROJECT_DIR}/storage/uploads" "${PROJECT_DIR}/storage/reports" "${PROJECT_DIR}/storage/frames"
 cd "${PROJECT_DIR}/backend"
 alembic upgrade head
