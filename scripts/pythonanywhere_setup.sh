@@ -11,7 +11,7 @@ echo "=== Campaign Intelligence — PythonAnywhere Setup ==="
 echo "Project dir : ${PROJECT_DIR}"
 echo "Domain      : https://${DOMAIN}"
 
-# 1. Create virtualenv & install dependencies
+
 PYTHON_BIN="$(command -v python3.11 || command -v python3.10 || command -v python3)"
 echo "Using Python: ${PYTHON_BIN}"
 if [ ! -d "${VENV_DIR}" ]; then
