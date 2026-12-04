@@ -22,7 +22,7 @@ ALLOWED_VIDEO_MIME_TYPES = {
     "video/x-matroska",
     "video/webm",
     "video/mpeg",
-    "application/octet-stream",  # verified via extension + header bytes
+    "application/octet-stream",  
 }
 
 ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".mpeg", ".mpg", ".m4v"}
