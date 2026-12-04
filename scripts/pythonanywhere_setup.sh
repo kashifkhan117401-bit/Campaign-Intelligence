@@ -22,7 +22,7 @@ source "${VENV_DIR}/bin/activate"
 pip install --no-cache-dir --upgrade pip
 pip install --no-cache-dir -r "${PROJECT_DIR}/backend/requirements.txt"
 
-# 2. Generate .env if not already present
+
 ENV_FILE="${PROJECT_DIR}/.env"
 if [ ! -f "${ENV_FILE}" ]; then
   SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
