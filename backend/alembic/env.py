@@ -12,7 +12,6 @@ import app.models
 
 config = context.config
 settings = get_settings()
-# Neon best practice: run Alembic migrations over the direct (unpooled) connection string
 migration_url = settings.DATABASE_URL_UNPOOLED or settings.DATABASE_URL
 config.set_main_option("sqlalchemy.url", migration_url)
 
