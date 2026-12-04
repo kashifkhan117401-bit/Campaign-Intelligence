@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# One-command setup script to run inside a PythonAnywhere Bash console
-# Usage: bash scripts/pythonanywhere_setup.sh
+
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
