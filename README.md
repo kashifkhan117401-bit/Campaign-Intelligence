@@ -19,7 +19,7 @@ Editorial landing experience featuring Campaign Intelligence's custom megaphone 
 High-contrast dark mode (`#1b1b1b` canvas with `#58E6D9` cyan accents) synced across every public page.
 
 ![Home Dark Mode](./docs/screenshots/home-dark.png)
-
+ 
 ### About — Mission, Live Metrics, Orbital Capabilities & Timelines
 Tells the Campaign Intelligence story with animated counting KPIs (`2,000+` comments/video, `18+` PDF sections, `9+` AI modules), a concentric orbital Capabilities map, and scroll-linked Workflow & Architecture timelines.
 
