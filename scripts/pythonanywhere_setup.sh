@@ -18,7 +18,6 @@ if [ ! -d "${VENV_DIR}" ]; then
   "${PYTHON_BIN}" -m venv "${VENV_DIR}"
 fi
 
-# shellcheck disable=SC1091
 source "${VENV_DIR}/bin/activate"
 pip install --no-cache-dir --upgrade pip
 pip install --no-cache-dir -r "${PROJECT_DIR}/backend/requirements.txt"
