@@ -484,7 +484,7 @@ def generate_video_publish_metadata(
     }
 
 
-def _format_timestamp(seconds: float) -> str:
+def _format_timestamp(seconds: float) -> str: 
     total = max(0, int(seconds))
     hrs, rem = divmod(total, 3600)
     mins, secs = divmod(rem, 60)
