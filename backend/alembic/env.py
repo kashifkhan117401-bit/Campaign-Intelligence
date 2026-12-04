@@ -10,7 +10,7 @@ from app.core.config import get_settings
 from app.core.database import Base
 import app.models 
 
-config = context.config
+config = context.config 
 settings = get_settings()
 migration_url = settings.DATABASE_URL_UNPOOLED or settings.DATABASE_URL
 config.set_main_option("sqlalchemy.url", migration_url)
