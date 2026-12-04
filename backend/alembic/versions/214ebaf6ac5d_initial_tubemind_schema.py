@@ -598,4 +598,3 @@ def downgrade() -> None:
         batch_op.drop_index(batch_op.f('ix_users_created_at'))
 
     op.drop_table('users')
-    # ### end Alembic commands ###
