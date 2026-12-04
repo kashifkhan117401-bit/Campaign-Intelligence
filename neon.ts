@@ -1,7 +1,7 @@
 import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
-  // Declare your Neon services here
+   // Declare your Neon services here
   preview: {
     realtime: {
       allowedOrigins: [
