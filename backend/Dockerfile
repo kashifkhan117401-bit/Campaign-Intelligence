@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install FFmpeg and system dependencies for video processing & healthchecks
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     curl \
