@@ -99,7 +99,6 @@ app.include_router(reports.router, prefix=prefix)
 app.include_router(dashboard.router, prefix=prefix)
 app.include_router(neon.router, prefix=prefix)
 
-# Serve built React SPA when frontend/dist exists (single-origin non-Vercel deploy, e.g. PythonAnywhere)
 _FRONTEND_DIST = Path(__file__).resolve().parents[2].parent / "frontend" / "dist"
 if not settings.is_vercel and (_FRONTEND_DIST / "index.html").is_file():
     _ASSETS_DIR = _FRONTEND_DIST / "assets"
