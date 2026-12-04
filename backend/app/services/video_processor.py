@@ -47,7 +47,6 @@ def verify_video_file_magic(file_path: str, filename: str) -> Tuple[bool, str]:
     if len(header) < 8:
         return False, "Uploaded file is too small to be a valid video container."
 
-    # Check common container signatures (MP4/MOV ftyp, WebM/MKV EBML, AVI RIFF, MPEG)
     is_mp4_mov = b"ftyp" in header[4:16] or b"moov" in header or b"mdat" in header
     is_ebml = header.startswith(b"\x1a\x45\xdf\xa3")
     is_riff = header.startswith(b"RIFF") and b"AVI" in header[8:16]
