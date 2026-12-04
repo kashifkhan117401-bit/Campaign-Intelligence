@@ -489,7 +489,6 @@ def upgrade() -> None:
         batch_op.create_index(batch_op.f('ix_campaign_records_record_type'), ['record_type'], unique=False)
         batch_op.create_index(batch_op.f('ix_campaign_records_user_id'), ['user_id'], unique=False)
 
-    # ### end Alembic commands ###
 
 
 def downgrade() -> None:
