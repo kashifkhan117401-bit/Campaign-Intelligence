@@ -219,7 +219,6 @@ async function handleSingleUpload(c: any) {
 app.post("/storage/upload", handleSingleUpload);
 app.put("/storage/upload", handleSingleUpload);
 
-// S3 Multipart Upload endpoints for large videos (6 MiB chunks — works up to 500 MB+ with low memory)
 app.post("/storage/multipart/start", async (c) => {
   if (!s3) {
     return c.json({ detail: "Neon Object Storage is not configured on this branch." }, 503);
