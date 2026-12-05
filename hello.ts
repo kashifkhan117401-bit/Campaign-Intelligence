@@ -23,7 +23,6 @@ const connectionString = (process.env.DATABASE_URL || "").replace(
 const pool = new Pool({ connectionString, max: 5 });
 attachDatabasePool(pool);
 
-// Neon Object Storage S3 client (reads AWS_* env vars injected automatically by Neon)
 const VIDEOS_BUCKET = "videos";
 const s3 = process.env.AWS_ENDPOINT_URL_S3
   ? new S3Client({ forcePathStyle: true })
