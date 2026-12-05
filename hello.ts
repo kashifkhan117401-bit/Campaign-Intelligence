@@ -166,8 +166,6 @@ app.get("/auth/verify", async (c) => {
   }
   return c.json({ authenticated: true, user: identity });
 });
-
-// Single-shot upload for smaller files (supports both raw binary PUT and multipart POST)
 async function handleSingleUpload(c: any) {
   if (!s3) {
     return c.json({ detail: "Neon Object Storage is not configured on this branch." }, 503);
