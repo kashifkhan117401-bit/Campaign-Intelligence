@@ -379,7 +379,6 @@ app.delete("/storage/object", async (c) => {
   try {
     await s3.send(new DeleteObjectCommand({ Bucket: VIDEOS_BUCKET, Key: key }));
   } catch {
-    // Ignore missing object on cleanup
   }
   return c.json({ ok: true });
 });
