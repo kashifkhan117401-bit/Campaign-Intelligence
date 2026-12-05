@@ -9,7 +9,7 @@
 --- 
 
 ## Website Experience (Light & Dark Mode)
-
+ 
 ### Home — Light Mode
 Editorial landing experience featuring Campaign Intelligence's custom megaphone hero artwork and circular brand mark, animated word-by-word typography, quick trust metrics, spinning launch badge, and instant light/dark theme switching.
  
