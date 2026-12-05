@@ -20,8 +20,6 @@ const connectionString = (process.env.DATABASE_URL || "").replace(
   "sslmode=require",
   "sslmode=verify-full"
 );
-
-// Module-scope pg Pool reused across requests on the same Neon Function isolate
 const pool = new Pool({ connectionString, max: 5 });
 attachDatabasePool(pool);
 
